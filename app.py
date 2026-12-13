@@ -210,6 +210,9 @@ def vagas():
 @app.route('/editar-vaga/<int:id>', methods=['GET', 'POST'])
 def editar_vaga(id):
 
+    if 'empresa_id' not in session:
+        return redirect('/login')
+
     banco = conectar_banco()
     cursor = banco.cursor()
 
@@ -255,6 +258,9 @@ def editar_vaga(id):
 
     banco.close()
 
+    if vaga is None:
+        return redirect(url_for('vagas'))
+
     return render_template(
         'editar_vaga.html',
         vaga=vaga
@@ -263,6 +269,9 @@ def editar_vaga(id):
 
 @app.route('/excluir-vaga/<int:id>')
 def excluir_vaga(id):
+
+    if 'empresa_id' not in session:
+        return redirect('/login')
 
     banco = conectar_banco()
     cursor = banco.cursor()
